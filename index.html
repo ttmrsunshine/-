@@ -8,45 +8,69 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="description" content="mrsunshine: tiktok, youtube, instagram and projects">
 <title>mrsunshine</title>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Text is drawn in "difference" mode: white here shows as black on white and as
-   white on black, so it stays readable while the snow rises behind it. */
-:root { --bg: #fff; }
-@media (prefers-color-scheme: dark) { :root { --bg: #000; } }
+@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root { --bg: #fff; --fg: #000; }
+@media (prefers-color-scheme: dark) { :root { --bg: #000; --fg: #fff; } }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: var(--bg); -webkit-text-size-adjust: 100%; }
-body { min-height: 100vh; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.4; -webkit-tap-highlight-color: transparent; }
-#snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-main {
-  position: relative; z-index: 1; mix-blend-mode: difference; color: #fff;
-  max-width: 460px; margin: 0 auto;
-  padding: calc(64px + env(safe-area-inset-top)) 24px calc(64px + env(safe-area-inset-bottom));
-}
-h1 { font-size: 34px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
-.stats dd { font-size: 25px; font-weight: 650; letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; min-height: 1.15em; }
-.stats dt { font-size: 14px; color: #999; }
-.stats div { display: flex; flex-direction: column-reverse; }
-h2 { font-size: 14px; font-weight: 500; color: #999; margin-top: 36px; padding-bottom: 6px; }
+html, body { height: 100%; overflow: hidden; background: var(--bg); }
+body { font-family: Archivo, system-ui, sans-serif; line-height: 1.3; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* The list scrolls inside this box, never the page itself: the snow stays put.
+   "difference" shows white text as black on white and white on black, so
+   everything stays readable while the snow rises behind it. */
+#page { position: fixed; inset: 0; overflow: hidden auto; mix-blend-mode: difference; color: #fff; scrollbar-width: none; }
+#page::-webkit-scrollbar { display: none; }
+main { max-width: 620px; margin: 0 auto; padding: calc(26px + env(safe-area-inset-top)) 20px calc(56px + env(safe-area-inset-bottom)); }
+.fit { display: block; width: max-content; white-space: nowrap; font-stretch: 125%; font-weight: 900; line-height: .95; transform-origin: 0 0; }
+h1 { letter-spacing: -.055em; font-size: 14vw; }
+.stats { margin-top: clamp(56px, 13vh, 130px); }
+.stats .fit { font-size: 20vw; letter-spacing: -.06em; }
+.stats dt, .stats p { font-size: 15px; font-weight: 500; }
+.stats dl { display: flex; justify-content: space-between; gap: 16px; margin-top: 22px; }
+.stats dl div { display: flex; flex-direction: column-reverse; }
+.stats dd { font-size: 27px; font-weight: 850; font-stretch: 118%; letter-spacing: -.035em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+h2 { font-size: 30px; font-weight: 900; font-stretch: 125%; letter-spacing: -.045em; line-height: 1; margin: 64px 0 12px; }
 ul { list-style: none; }
-li { border-top: 1px solid #262626; }
-li:last-child { border-bottom: 1px solid #262626; }
-a { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 50px; color: inherit; text-decoration: none; font-size: 17px; font-weight: 500; }
-a span { color: #999; font-size: 14px; font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; }
-@media (hover: hover) { a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; } }
-a:active { opacity: .6; }
-a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+li { display: flex; align-items: center; border-top: 1.5px solid #fff; }
+li a { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 58px; color: inherit; text-decoration: none; font-size: 17px; font-weight: 600; transition: padding .25s cubic-bezier(.2, .8, .2, 1); }
+li a b { font-weight: 600; font-variant-numeric: tabular-nums; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.live { min-height: 58px; padding: 0 0 0 14px; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .2; transform: scale(.7); } }
+.big a { font-size: clamp(34px, 10.5vw, 62px); font-weight: 900; font-stretch: 112%; letter-spacing: -.05em; line-height: 1; min-height: 84px; }
+@media (hover: hover) { li a:hover { padding-left: 14px; } }
+li a:active { padding-left: 14px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+dialog { margin: auto auto 0; width: 100%; max-width: 620px; height: min(86dvh, 780px); max-height: none; border: solid color-mix(in srgb, var(--fg) 25%, transparent); border-width: 1.5px 0 0; border-radius: 26px 26px 0 0; background: var(--bg); color: var(--fg); padding: 20px 20px calc(16px + env(safe-area-inset-bottom)); }
+dialog[open] { display: flex; flex-direction: column; gap: 14px; animation: up .38s cubic-bezier(.2, .9, .2, 1); }
+dialog::backdrop { background: rgba(0, 0, 0, .55); }
+@keyframes up { from { transform: translateY(100%); } }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 19px; font-weight: 800; font-stretch: 115%; letter-spacing: -.03em; }
+.bar button { min-height: 44px; font-size: 15px; font-weight: 600; letter-spacing: 0; font-stretch: 100%; }
+#box { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; overflow: auto; }
+#box iframe.full { flex: 1; width: 100%; min-height: 0; border: 0; border-radius: 14px; background: #fff; }
+#go { display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 14px; background: var(--fg); color: var(--bg); text-decoration: none; font-weight: 700; }
+@media (min-width: 620px) { h1 { font-size: 86px; } .stats .fit { font-size: 120px; } }
+@media (prefers-reduced-motion: reduce) { *, ::before { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
-<main>
-  <h1>mrsunshine</h1>
-  <dl class="stats" id="stats" hidden>
-    <div><dt>followers</dt><dd id="followers"></dd></div>
-    <div><dt>views</dt><dd id="views"></dd></div>
-    <div><dt>likes</dt><dd id="likes"></dd></div>
-  </dl>
+<div id="page"><main>
+  <h1><span class="fit">mrsunshine</span></h1>
+
+  <section class="stats" id="stats" aria-label="all channels together">
+    <span class="fit" id="views">&nbsp;</span>
+    <p>views on all channels</p>
+    <dl>
+      <div><dt>followers</dt><dd id="followers">&nbsp;</dd></div>
+      <div><dt>likes</dt><dd id="likes">&nbsp;</dd></div>
+    </dl>
+  </section>
 
   <h2>tiktok</h2>
   <ul>
@@ -58,9 +82,9 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
   <h2>youtube</h2>
   <ul>
-    <li><a data-id="yt:mrsunshine_original" href="https://www.youtube.com/@mrsunshine_original">mrsunshine_original</a></li>
-    <li><a data-id="yt:mrsunshine_original1" href="https://www.youtube.com/@mrsunshine_original1">mrsunshine_original1</a></li>
-    <li><a data-id="yt:ytsunshine_r6s" href="https://www.youtube.com/@ytsunshine_r6s">ytsunshine_r6s</a></li>
+    <li><a data-id="yt:mrsunshine_original" data-ch="UCyynkZPTGyjYjZVKSTA_ihw" href="https://www.youtube.com/@mrsunshine_original">mrsunshine_original</a></li>
+    <li><a data-id="yt:mrsunshine_original1" data-ch="UCw8z160UlR3gIwbXpT41StA" href="https://www.youtube.com/@mrsunshine_original1">mrsunshine_original1</a></li>
+    <li><a data-id="yt:ytsunshine_r6s" data-ch="UC48NHwPakcazQgaa0cIBHZw" href="https://www.youtube.com/@ytsunshine_r6s">ytsunshine_r6s</a></li>
   </ul>
 
   <h2>instagram</h2>
@@ -69,124 +93,208 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   </ul>
 
   <h2>projects</h2>
-  <ul>
+  <ul class="big">
     <li><a href="https://ttmrsunshine.github.io/NationFall/">nationfall</a></li>
     <li><a href="https://ttmrsunshine.github.io/SunWrite/">sunwrite</a></li>
     <li><a href="https://ttmrsunshine.github.io/ddlc/">ddlc web port</a></li>
   </ul>
-</main>
+</main></div>
+
+<dialog id="sheet" aria-labelledby="who">
+  <div class="bar"><span id="who"></span><button type="button" id="close">close</button></div>
+  <div id="box"></div>
+  <a id="go" href="#">open profile</a>
+</dialog>
 
 <script>
 (function () {
   'use strict';
-  /* ---------------------------------------------------------------- numbers
-     stats.json holds the last known numbers. With a YouTube Data API key here
-     (restricted to this website), YouTube views and subscribers become live. */
-  var YT_KEY = '';
   var $ = function (id) { return document.getElementById(id); };
+  var dark = matchMedia('(prefers-color-scheme: dark)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  var links = [].slice.call(document.querySelectorAll('a[data-id]'));
+
+  /* ---------------------------------------------------------------- numbers
+     stats.json holds the last known numbers ("+" = some accounts are missing).
+     With a YouTube Data API key (restrict it to this website!) all YouTube
+     views, subscribers and likes are fetched live. */
+  var YT_KEY = '';
+  var full = function (n) { return Math.floor(n).toLocaleString('en-US'); };
   // rounded down, so a number is never bigger than the truth
-  var short = function (n) {
-    var u = n >= 1e6 ? [1e6, 'M'] : n >= 1e3 ? [1e3, 'K'] : null;
-    return u ? (Math.floor(n / u[0] * 10) / 10) + u[1] : String(n);
+  var short = function (n) { return n >= 1e6 ? (Math.floor(n / 1e5) / 10).toFixed(1) + 'M' : n >= 1e3 ? (Math.floor(n / 100) / 10).toFixed(1) + 'K' : full(n); };
+  var fit = function () {
+    document.querySelectorAll('.fit').forEach(function (e) {
+      e.style.transform = 'none'; e.style.marginBottom = 0;
+      var k = e.parentElement.clientWidth / e.offsetWidth, h = e.offsetHeight;
+      e.style.transform = 'scale(' + k + ')'; e.style.marginBottom = h * (k - 1) + 'px';
+    });
+  };
+  var shown = { views: 0, followers: 0, likes: 0 }, runs = {};
+  var count = function (k, to, fmt, end) {
+    var el = $(k), from = shown[k], t0 = performance.now(), me = runs[k] = {};
+    shown[k] = to; el.textContent = fmt(to) + end;
+    if (k === 'views') fit();
+    if (calm.matches || from === to) return;
+    (function tick(now) {
+      if (runs[k] !== me) return;
+      var p = Math.min(1, Math.max(0, now - t0) / 1800), e = 1 - Math.pow(1 - p, 4);
+      el.textContent = fmt(from + (to - from) * e) + end;
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
   };
   var show = function (acc) {
-    var ids = Object.keys(acc);
-    ['followers', 'views', 'likes'].forEach(function (k) {
+    ['views', 'followers', 'likes'].forEach(function (k) {
       var sum = 0, gap = false;
-      ids.forEach(function (id) { if (acc[id][k] == null) gap = true; else sum += acc[id][k]; });
-      $(k).textContent = short(sum) + (gap ? '+' : '');
+      links.forEach(function (a) { var v = (acc[a.dataset.id] || {})[k]; if (v == null) gap = true; else sum += v; });
+      count(k, sum, k === 'views' ? short : full, gap ? '+' : '');
     });
-    document.querySelectorAll('a[data-id]').forEach(function (a) {
-      var f = (acc[a.dataset.id] || {}).followers, s = a.querySelector('span');
-      if (f == null) return;
-      if (!s) s = a.appendChild(document.createElement('span'));
-      s.textContent = short(f);
+    links.forEach(function (a) {
+      var f = (acc[a.dataset.id] || {}).followers, b = a.querySelector('b'); if (!f) return;
+      if (!b) b = a.appendChild(document.createElement('b'));
+      b.textContent = full(f);
     });
-    $('stats').hidden = false;
   };
-  var live = function (acc) {
-    if (!YT_KEY) return;
-    Promise.all(Object.keys(acc).filter(function (id) { return id.slice(0, 3) === 'yt:'; }).map(function (id) {
-      return fetch('https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle=' + encodeURIComponent('@' + id.slice(3)) + '&key=' + YT_KEY)
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (d) {
-          var s = d && d.items && d.items[0] && d.items[0].statistics; if (!s) return;
-          acc[id].views = +s.viewCount;
-          if (!s.hiddenSubscriberCount) acc[id].followers = +s.subscriberCount;
-        }).catch(function () {});
-    })).then(function () { show(acc); });
+  var api = function (path) {
+    return fetch('https://www.googleapis.com/youtube/v3/' + path + '&key=' + YT_KEY).then(function (r) { if (!r.ok) throw r.status; return r.json(); });
+  };
+  var allLikes = function (ch, page, sum) {
+    return api('playlistItems?part=contentDetails&maxResults=50&playlistId=UU' + ch.slice(2) + (page ? '&pageToken=' + page : '')).then(function (d) {
+      var ids = d.items.map(function (i) { return i.contentDetails.videoId; }).join(',');
+      return api('videos?part=statistics&id=' + ids).then(function (v) {
+        v.items.forEach(function (i) { sum += +(i.statistics.likeCount || 0); });
+        return d.nextPageToken ? allLikes(ch, d.nextPageToken, sum) : sum;
+      });
+    });
+  };
+  var live = function (acc, likes) {
+    var yt = links.filter(function (a) { return a.dataset.ch; });
+    var by = {}; yt.forEach(function (a) { by[a.dataset.ch] = acc[a.dataset.id] = acc[a.dataset.id] || {}; });
+    api('channels?part=statistics&id=' + Object.keys(by).join(',')).then(function (d) {
+      d.items.forEach(function (i) { by[i.id].views = +i.statistics.viewCount; by[i.id].followers = +i.statistics.subscriberCount; });
+      show(acc);
+    }).catch(function () {});
+    if (likes) Object.keys(by).forEach(function (ch) { allLikes(ch, '', 0).then(function (n) { by[ch].likes = n; show(acc); }).catch(function () {}); });
   };
   fetch('stats.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
-    show(d.accounts); live(d.accounts);
-    setInterval(function () { if (!document.hidden) live(d.accounts); }, 120000);
-  }).catch(function () {});
+    show(d.accounts);
+    if (YT_KEY) { live(d.accounts, true); setInterval(function () { if (!document.hidden) live(d.accounts, false); }, 60000); }
+  }).catch(function () { $('stats').hidden = true; });
+  fit(); if (document.fonts) document.fonts.ready.then(fit);
+  addEventListener('resize', fit);
+
+  /* ---------------------------------------------------------------- live cards
+     The official TikTok / YouTube / Instagram embeds, loaded only when opened. */
+  var sheet = $('sheet'), box = $('box');
+  var frame = function (src) { var f = document.createElement('iframe'); f.className = 'full'; f.src = src; f.title = 'live profile'; f.allow = 'encrypted-media; fullscreen; picture-in-picture'; box.appendChild(f); };
+  var open = function (a) {
+    var id = a.dataset.id, name = id.slice(3), ch = a.dataset.ch;
+    $('who').textContent = name; $('go').href = a.href; box.textContent = '';
+    if (id[0] === 't') frame('https://www.tiktok.com/embed/@' + name);
+    else if (id[0] === 'i') frame('https://www.instagram.com/' + name + '/embed/');
+    else {
+      var sub = box.appendChild(document.createElement('div'));
+      var draw = function () { if (window.gapi) window.gapi.load('ytsubscribe', function () { window.gapi.ytsubscribe.render(sub, { channelid: ch, layout: 'full', count: 'default', theme: dark.matches ? 'dark' : 'default' }); }); };
+      if (window.gapi) draw(); else { var s = document.createElement('script'); s.src = 'https://apis.google.com/js/platform.js'; s.onload = draw; document.head.appendChild(s); }
+      frame('https://www.youtube.com/embed/videoseries?list=UU' + ch.slice(2));
+    }
+    sheet.showModal();
+  };
+  links.forEach(function (a) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'live'; b.textContent = 'live';
+    b.setAttribute('aria-label', 'live numbers of ' + a.dataset.id.slice(3));
+    b.onclick = function () { open(a); }; a.parentElement.appendChild(b);
+  });
+  $('close').onclick = function () { sheet.close(); };
+  sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });
+  sheet.addEventListener('close', function () { box.textContent = ''; });
 
   /* ---------------------------------------------------------------- snow
-     Blurred flakes fall, collect at the bottom like water, fill the screen in
-     about 3 minutes, then a wave washes everything away and it starts again. */
+     Blurred flakes fall and collect like water: it sloshes, reacts to touch and
+     to tilting the phone, fills the screen in about 3 minutes, then a wave
+     washes everything away and it starts again. */
   var FILL = 180, WASH = 2.6, STEP = 8;
   var cv = $('snow'), cx = cv.getContext('2d', { alpha: false });
-  var dark = matchMedia('(prefers-color-scheme: dark)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
-  var W = 0, H = 0, N = 0, h, v, flakes = [], sprite, bg, ink, level = 0, wash = -1, t = 0, last = 0, raf = 0;
+  var W = 0, H = 0, D = 1, N = 0, h, v, flakes = [], drops = [], sprite, bg, ink;
+  var level = 0, wash = -1, t = 0, last = 0, raf = 0, tilt = 0, slope = 0, slosh = 0, px = -1e4, py = 0, pvx = 0, pt = 0;
 
   var theme = function () {
     bg = dark.matches ? '#000' : '#fff'; ink = dark.matches ? '255,255,255' : '0,0,0';
     sprite = document.createElement('canvas'); sprite.width = sprite.height = 64;
     var c = sprite.getContext('2d'), g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
-    g.addColorStop(0, 'rgba(' + ink + ',1)'); g.addColorStop(.35, 'rgba(' + ink + ',.55)'); g.addColorStop(1, 'rgba(' + ink + ',0)');
+    g.addColorStop(0, 'rgba(' + ink + ',1)'); g.addColorStop(.3, 'rgba(' + ink + ',.62)'); g.addColorStop(1, 'rgba(' + ink + ',0)');
     c.fillStyle = g; c.fillRect(0, 0, 64, 64);
   };
   var reset = function (f, anywhere) {
-    var z = Math.random();                       // 0 far away, 1 close
-    f.r = 4 + z * z * 13; f.a = .34 - z * .16;   // the closer, the bigger and softer
-    f.vy = 26 + z * 58; f.x = Math.random() * W; f.y = anywhere ? Math.random() * H : -f.r * 2;
-    f.p = Math.random() * 6.28; f.s = 6 + Math.random() * 14;
+    var z = Math.random(); z *= z;               // 0 far away, 1 close
+    f.r = 3 + z * 24; f.a = .55 - z * .37;       // the closer, the bigger and softer
+    f.vy = 34 + z * 105; f.x = Math.random() * W; f.y = anywhere ? Math.random() * H : -f.r * 2;
+    f.p = Math.random() * 6.28; f.s = 8 + Math.random() * 18; f.vx = 0;
     return f;
   };
+  var still = function () { cx.setTransform(D, 0, 0, D, 0, 0); cx.globalAlpha = 1; cx.fillStyle = bg; cx.fillRect(0, 0, W, H); };
   var size = function () {
-    var w = innerWidth, hh = Math.max(innerHeight, cv.clientHeight), full = H ? level / H : 0;
-    if (w === W && hh === H) return;
-    var newW = w !== W; W = w; H = hh; cv.width = W; cv.height = H; level = full * H;
+    var w = innerWidth, hh = innerHeight, rel = H ? level / H : 0; if (w === W && hh === H) return;
+    var newW = w !== W; W = w; H = hh; D = Math.min(1.5, devicePixelRatio || 1);
+    cv.width = W * D; cv.height = H * D; level = rel * H;
     if (newW) {
-      N = Math.ceil(W / STEP) + 2; h = new Float32Array(N); v = new Float32Array(N);
-      var n = Math.min(110, Math.round(W * H / 6500)); flakes = [];
-      for (var i = 0; i < n; i++) flakes.push(reset({}, true));
+      N = Math.ceil(W / STEP) + 2; h = new Float32Array(N); v = new Float32Array(N); flakes = [];
+      for (var i = 0, n = Math.min(170, Math.round(W * H / 3600)); i < n; i++) flakes.push(reset({}, true));
     }
     if (calm.matches) still();
   };
-  var still = function () { cx.fillStyle = bg; cx.fillRect(0, 0, W, H); };
-  var surface = function (i) { return H - level - h[i] - (Math.sin(i * .11 + t * .8) * 3 + Math.sin(i * .047 - t * .5) * 4) * Math.min(1, level / 30); };
+  var surface = function (i) {
+    var k = Math.min(1, level / 40);
+    return H - level - h[i] - (slope * (i * STEP - W / 2) + Math.sin(i * .1 + t * 1.1) * 4 + Math.sin(i * .043 - t * .7) * 7) * k;
+  };
+  var hit = function (x, power, n) {
+    var c = Math.round(x / STEP);
+    for (var j = -6; j <= 6; j++) if (v[c + j] !== undefined) v[c + j] -= power * Math.cos(j / 6 * 1.57);
+    for (var i = 0; i < n && drops.length < 160; i++) drops.push({ x: x + (Math.random() - .5) * 50, y: surface(Math.max(0, Math.min(N - 1, c))), vx: (Math.random() - .5) * 260, vy: -120 - Math.random() * 380, r: 1.5 + Math.random() * 5 });
+  };
 
   var step = function (dt) {
     t += dt;
-    if (wash < 0) { level += (H + 50) / FILL * dt; if (level >= H + 50) { wash = 0; h.fill(0); v.fill(0); } }
+    if (wash < 0) { level += (H + 60 + Math.abs(slope) * W / 2) / FILL * dt; if (level >= H + 60 + Math.abs(slope) * W / 2) { wash = 0; h.fill(0); v.fill(0); drops = []; } }
     else { wash += dt / WASH; if (wash >= 1) { wash = -1; level = 0; h.fill(0); v.fill(0); flakes.forEach(function (f) { reset(f, true); f.y -= H; }); } }
+    slosh += ((tilt + Math.sin(t * .37) * .025 - slope) * 9 - slosh * .9) * dt; slope += slosh * dt;
     // the surface moves like water: neighbours pull on each other, slowly calming down
     for (var i = 0; i < N; i++) {
       var l = h[i ? i - 1 : 0], r = h[i < N - 1 ? i + 1 : i];
-      v[i] = (v[i] + ((l + r) / 2 - h[i]) * 60 * dt - h[i] * 1.5 * dt) * (1 - 1.6 * dt);
+      v[i] = (v[i] + ((l + r) / 2 - h[i]) * 90 * dt - h[i] * 1.2 * dt) * (1 - 1.1 * dt);
     }
-    for (i = 0; i < N; i++) h[i] += v[i] * dt * 6;
+    for (i = 0; i < N; i++) h[i] = Math.max(-140, Math.min(140, h[i] + v[i] * dt * 8));
+    var wind = Math.sin(t * .23) * 14 + tilt * 160;
     for (var k = 0; k < flakes.length; k++) {
-      var f = flakes[k]; f.y += f.vy * dt; f.p += dt * .9; f.x += Math.sin(f.p) * f.s * dt;
+      var f = flakes[k], dx = f.x - px, dy = f.y - py, q = dx * dx + dy * dy;
+      if (q < 12100) { var m = (1 - Math.sqrt(q) / 110) * 900 * dt; f.vx += (dx > 0 ? 1 : -1) * m; }
+      f.vx *= 1 - 2 * dt; f.p += dt * .9; f.y += f.vy * dt;
+      f.x += (Math.sin(f.p) * f.s + wind * (.4 + f.r * .04) + f.vx) * dt;
+      if (f.x < -30) f.x = W + 28; else if (f.x > W + 30) f.x = -28;
       var c = Math.max(0, Math.min(N - 1, Math.round(f.x / STEP)));
-      if (wash < 0 && f.y > surface(c) + f.r * .4) {
-        for (var j = -2; j <= 2; j++) if (h[c + j] !== undefined) v[c + j] += f.r * .16 * (1 - Math.abs(j) / 3);
+      if (wash < 0 && f.y > surface(c) + f.r * .3) {
+        for (var j = -2; j <= 2; j++) if (h[c + j] !== undefined) v[c + j] -= f.r * .13 * (1 - Math.abs(j) / 3);
         reset(f);
       }
     }
+    for (k = drops.length - 1; k >= 0; k--) {
+      var o = drops[k]; o.vy += 900 * dt; o.x += o.vx * dt; o.y += o.vy * dt;
+      if (o.y > H + 20 || (o.vy > 0 && o.y > surface(Math.max(0, Math.min(N - 1, Math.round(o.x / STEP)))))) drops.splice(k, 1);
+    }
+  };
+  var body = function (off, a, ph, amp) {
+    cx.globalAlpha = a; cx.beginPath(); cx.moveTo(-10, H + 10);
+    for (var i = 0; i < N; i++) cx.lineTo(i * STEP, surface(i) + off + (amp ? Math.sin(i * .07 + t * ph) * amp : 0));
+    cx.lineTo(W + 10, H + 10); cx.closePath(); cx.fill();
   };
   var draw = function () {
-    still();
-    if (wash < 0) for (var k = 0; k < flakes.length; k++) { var f = flakes[k]; cx.globalAlpha = f.a; cx.drawImage(sprite, f.x - f.r, f.y - f.r, f.r * 2, f.r * 2); }
-    // several layers, the lower ones denser: a soft, blurred edge
-    for (var q = 0; q < 7; q++) {
-      cx.globalAlpha = q < 6 ? .16 + q * .06 : 1; cx.fillStyle = 'rgb(' + ink + ')';
-      cx.beginPath(); cx.moveTo(-10, H + 10);
-      for (var i = 0; i < N; i++) cx.lineTo(i * STEP, surface(i) + q * 1.6);
-      cx.lineTo(W + 10, H + 10); cx.closePath(); cx.fill();
+    still(); var k, q, f, s = Math.min(1, level / 60);
+    cx.fillStyle = 'rgb(' + ink + ')';
+    if (wash < 0) {
+      for (k = 0; k < flakes.length; k++) { f = flakes[k]; cx.globalAlpha = f.a; cx.drawImage(sprite, f.x - f.r, f.y - f.r, f.r * 2, f.r * 2); }
+      body(-30 * s, .1, -.9, 12 * s); body(-14 * s, .2, 1.3, 9 * s);       // two softer waves behind
     }
+    for (q = 0; q < 6; q++) body(q * 1.5, q < 5 ? .2 + q * .08 : 1, 0, 0);  // soft, blurred edge
     cx.globalAlpha = 1;
+    for (k = 0; k < drops.length; k++) { f = drops[k]; cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.3); cx.fill(); }
     if (wash >= 0) {
       var e = wash * wash * (3 - 2 * wash), amp = Math.min(60, W * .12);
       cx.fillStyle = bg;
@@ -201,17 +309,27 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
       cx.globalAlpha = 1;
     }
   };
-  var frame = function (now) {
-    raf = requestAnimationFrame(frame);
-    var dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
-    step(dt); draw();
-  };
-  var start = function () { cancelAnimationFrame(raf); if (calm.matches) { level = 0; still(); } else { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  var loop = function (now) { raf = requestAnimationFrame(loop); var dt = Math.min(.034, (now - last) / 1000 || 0); last = now; step(dt); draw(); };
+  var start = function () { cancelAnimationFrame(raf); if (calm.matches) { level = 0; still(); } else { last = performance.now(); raf = requestAnimationFrame(loop); } };
+
+  // touch: flakes get out of the way, the water splashes
+  addEventListener('pointerdown', function (e) { px = e.clientX; py = e.clientY; if (wash < 0 && !calm.matches && !sheet.open) hit(px, 26, 14); }, { passive: true });
+  addEventListener('pointermove', function (e) {
+    var now = performance.now(), dx = e.clientX - px; px = e.clientX; py = e.clientY;
+    if (now - pt > 40 && Math.abs(dx) > 3 && Math.abs(dx) < 200 && Math.abs(py - (H - level)) < 90) { pt = now; hit(px, Math.min(14, Math.abs(dx) * .7), 2); }
+  }, { passive: true });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { addEventListener(n, function (e) { if (e.pointerType !== 'mouse') px = -1e4; }, { passive: true }); });
+  // tilting the phone tilts the water
+  addEventListener('deviceorientation', function (e) {
+    if (e.gamma == null || innerWidth > innerHeight) return;
+    tilt = Math.max(-.45, Math.min(.45, Math.max(-40, Math.min(40, e.gamma)) * Math.PI / 180 * .7));
+  });
+
   theme(); size(); start();
   addEventListener('resize', size);
   dark.addEventListener('change', function () { theme(); if (calm.matches) still(); });
   calm.addEventListener('change', start);
-  if (/[?&]snowtest/.test(location.search)) window.snow = { run: function (s) { cancelAnimationFrame(raf); for (var i = 0; i < s * 30; i++) step(1 / 30); draw(); return [level / H, wash]; } };
+  if (/[?&]snowtest/.test(location.search)) window.snow = { tilt: function (a) { tilt = a; }, hit: hit, run: function (s) { cancelAnimationFrame(raf); for (var i = 0; i < s * 60; i++) step(1 / 60); draw(); return [level / H, wash, slope]; } };
 })();
 </script>
 </body>
