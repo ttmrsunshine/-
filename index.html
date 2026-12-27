@@ -5,87 +5,58 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ff8e00" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1c0d02" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#211003" media="(prefers-color-scheme: dark)">
 <meta name="description" content="sunshine: tiktok, youtube, instagram and projects">
 <title>sunshine</title>
-<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: Figtree; src: url(fonts/figtree.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
-/* The page is built in pure black and white: the text ("difference") flips
-   wherever it lies on the sun. Two layers on top then turn white into orange
-   and black into brown, so there are exactly two colours. */
-:root { --paper: #fff; --sun: #000; --x: 80%; --y: 86%; }
-@media (prefers-color-scheme: dark) { :root { --paper: #000; --sun: #fff; } }
+/* two colours only; dark mode swaps them */
+:root { --bg: #ff8e00; --ink: #211003; --line: rgb(33 16 3 / .22); }
+@media (prefers-color-scheme: dark) { :root { --bg: #211003; --ink: #ff9a1f; --line: rgb(255 154 31 / .24); } }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; overflow: hidden; background: var(--paper); }
-body { font: 500 20px/1.3 Figtree, system-ui, sans-serif; letter-spacing: -.012em; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
-body::before, body::after { content: ""; position: fixed; inset: 0; z-index: 3; pointer-events: none; }
-body::before { background: #ff8e00; mix-blend-mode: multiply; }
-body::after { background: #1c0d02; mix-blend-mode: lighten; }
-#sun { position: fixed; left: var(--x); top: var(--y); width: min(92vw, 78vh, 760px); aspect-ratio: 1; border-radius: 50%; background: var(--sun); transform: translate(-50%, -50%); animation: rise 1.8s cubic-bezier(.16, .84, .3, 1); }
-@keyframes rise { from { transform: translate(-50%, 70vh); } }
-#page { position: fixed; inset: 0; z-index: 2; overflow: hidden auto; mix-blend-mode: difference; color: #fff; scrollbar-width: none; }
-#page::-webkit-scrollbar { display: none; }
-main { min-height: 100%; max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding: calc(32px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom)); }
-h1 { font-size: clamp(52px, 16vw, 104px); font-weight: 400; letter-spacing: -.055em; line-height: 1; margin-left: -.04em; }
-section { display: grid; grid-template-columns: 104px 1fr; padding: 7px 0; border-top: 1px solid #666; }
-h2 { font-size: 15px; font-weight: 500; letter-spacing: 0; line-height: 44px; }
-ul { list-style: none; }
-a { display: flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
-a:active { transform: translateX(10px); }
-@media (hover: hover) { a:hover { transform: translateX(10px); } }
-a:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
-@media (max-width: 350px) { section { grid-template-columns: 84px 1fr; } body { font-size: 18px; } }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.4 Figtree, system-ui, sans-serif; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+main { max-width: 480px; margin: 0 auto; padding: calc(48px + env(safe-area-inset-top)) 24px calc(64px + env(safe-area-inset-bottom)); }
+h1 { font-size: 22px; font-weight: 500; letter-spacing: -.01em; }
+h2 { font-size: 15px; font-weight: 500; margin: 44px 0 8px; }
+ul { list-style: none; border-bottom: 1px solid var(--line); }
+li { border-top: 1px solid var(--line); }
+a { color: inherit; text-decoration: none; }
+li a { display: flex; align-items: center; min-height: 54px; }
+@media (hover: hover) { li a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; } }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
 </style>
 </head>
 <body>
-<div id="sun"></div>
-<div id="page"><main>
+<main>
   <h1>sunshine</h1>
-  <div>
-    <section>
-      <h2>tiktok</h2>
-      <ul>
-        <li><a href="https://www.tiktok.com/@mrsunshine_original">mrsunshine_original</a></li>
-        <li><a href="https://www.tiktok.com/@mrsunshine_original1">mrsunshine_original1</a></li>
-        <li><a href="https://www.tiktok.com/@aqua_edz">aqua_edz</a></li>
-        <li><a href="https://www.tiktok.com/@sunshine_r6s">sunshine_r6s</a></li>
-      </ul>
-    </section>
-    <section>
-      <h2>youtube</h2>
-      <ul>
-        <li><a href="https://www.youtube.com/@mrsunshine_original">mrsunshine_original</a></li>
-        <li><a href="https://www.youtube.com/@mrsunshine_original1">mrsunshine_original1</a></li>
-        <li><a href="https://www.youtube.com/@ytsunshine_r6s">ytsunshine_r6s</a></li>
-      </ul>
-    </section>
-    <section>
-      <h2>instagram</h2>
-      <ul>
-        <li><a href="https://www.instagram.com/mrsunshine_original/">mrsunshine_original</a></li>
-      </ul>
-    </section>
-    <section>
-      <h2>github</h2>
-      <ul>
-        <li><a href="https://ttmrsunshine.github.io/NationFall/">nationfall</a></li>
-        <li><a href="https://ttmrsunshine.github.io/SunWrite/">sunwrite</a></li>
-        <li><a href="https://ttmrsunshine.github.io/ddlc/">ddlc web port</a></li>
-      </ul>
-    </section>
-  </div>
-</main></div>
-<script>
-// the sun stands where the real one does: rises on the left at 6, high at 13, sets on the right at 20
-(function () {
-  var place = function () {
-    var d = new Date(), h = d.getHours() + d.getMinutes() / 60, p = Math.max(0, Math.min(1, (h - 6) / 14)), s = document.documentElement.style;
-    s.setProperty('--x', 20 + 60 * p + '%'); s.setProperty('--y', 86 - Math.sin(Math.PI * p) * 52 + '%');
-  };
-  place(); setInterval(place, 60000);
-})();
-</script>
+
+  <h2>tiktok</h2>
+  <ul>
+    <li><a href="https://www.tiktok.com/@mrsunshine_original">mrsunshine_original</a></li>
+    <li><a href="https://www.tiktok.com/@mrsunshine_original1">mrsunshine_original1</a></li>
+    <li><a href="https://www.tiktok.com/@aqua_edz">aqua_edz</a></li>
+    <li><a href="https://www.tiktok.com/@sunshine_r6s">sunshine_r6s</a></li>
+  </ul>
+
+  <h2>youtube</h2>
+  <ul>
+    <li><a href="https://www.youtube.com/@mrsunshine_original">mrsunshine_original</a></li>
+    <li><a href="https://www.youtube.com/@mrsunshine_original1">mrsunshine_original1</a></li>
+    <li><a href="https://www.youtube.com/@ytsunshine_r6s">ytsunshine_r6s</a></li>
+  </ul>
+
+  <h2>instagram</h2>
+  <ul>
+    <li><a href="https://www.instagram.com/mrsunshine_original/">mrsunshine_original</a></li>
+  </ul>
+
+  <h2>projects</h2>
+  <ul>
+    <li><a href="https://ttmrsunshine.github.io/NationFall/">nationfall</a></li>
+    <li><a href="https://ttmrsunshine.github.io/SunWrite/">sunwrite</a></li>
+    <li><a href="https://ttmrsunshine.github.io/ddlc/">ddlc web port</a></li>
+  </ul>
+</main>
+
 </body>
 </html>
