@@ -159,8 +159,8 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
   var step = function (dt) {
     t += dt;
-    if (wash < 0) { level += (H + 24) / FILL * dt; if (level >= H + 24) wash = 0; }
-    else { wash += dt / WASH; if (wash >= 1) { wash = -1; level = 0; h.fill(0); v.fill(0); } }
+    if (wash < 0) { level += (H + 50) / FILL * dt; if (level >= H + 50) { wash = 0; h.fill(0); v.fill(0); } }
+    else { wash += dt / WASH; if (wash >= 1) { wash = -1; level = 0; h.fill(0); v.fill(0); flakes.forEach(function (f) { reset(f, true); f.y -= H; }); } }
     // the surface moves like water: neighbours pull on each other, slowly calming down
     for (var i = 0; i < N; i++) {
       var l = h[i ? i - 1 : 0], r = h[i < N - 1 ? i + 1 : i];
@@ -170,15 +170,15 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
     for (var k = 0; k < flakes.length; k++) {
       var f = flakes[k]; f.y += f.vy * dt; f.p += dt * .9; f.x += Math.sin(f.p) * f.s * dt;
       var c = Math.max(0, Math.min(N - 1, Math.round(f.x / STEP)));
-      if (f.y > surface(c) + f.r * .4) {
-        if (wash < 0) for (var j = -2; j <= 2; j++) if (h[c + j] !== undefined) v[c + j] += f.r * .16 * (1 - Math.abs(j) / 3);
+      if (wash < 0 && f.y > surface(c) + f.r * .4) {
+        for (var j = -2; j <= 2; j++) if (h[c + j] !== undefined) v[c + j] += f.r * .16 * (1 - Math.abs(j) / 3);
         reset(f);
       }
     }
   };
   var draw = function () {
     still();
-    for (var k = 0; k < flakes.length; k++) { var f = flakes[k]; cx.globalAlpha = f.a; cx.drawImage(sprite, f.x - f.r, f.y - f.r, f.r * 2, f.r * 2); }
+    if (wash < 0) for (var k = 0; k < flakes.length; k++) { var f = flakes[k]; cx.globalAlpha = f.a; cx.drawImage(sprite, f.x - f.r, f.y - f.r, f.r * 2, f.r * 2); }
     // several layers, the lower ones denser: a soft, blurred edge
     for (var q = 0; q < 7; q++) {
       cx.globalAlpha = q < 6 ? .16 + q * .06 : 1; cx.fillStyle = 'rgb(' + ink + ')';
