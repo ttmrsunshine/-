@@ -5,181 +5,86 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ff8e00" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#211003" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1c0d02" media="(prefers-color-scheme: dark)">
 <meta name="description" content="sunshine: tiktok, youtube, instagram and projects">
 <title>sunshine</title>
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: Figtree; src: url(fonts/figtree.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
-/* two colours only; dark mode swaps them */
-:root { --bg: #ff8e00; --ink: #211003; --line: rgb(33 16 3 / .22); }
-@media (prefers-color-scheme: dark) { :root { --bg: #211003; --ink: #ff9a1f; --line: rgb(255 154 31 / .24); } }
+/* The page is built in pure black and white: the text ("difference") flips
+   wherever it lies on the sun. Two layers on top then turn white into orange
+   and black into brown, so there are exactly two colours. */
+:root { --paper: #fff; --sun: #000; --x: 80%; --y: 86%; }
+@media (prefers-color-scheme: dark) { :root { --paper: #000; --sun: #fff; } }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: var(--bg); color: var(--ink); font: 400 17px/1.4 Figtree, system-ui, sans-serif; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
-main { max-width: 480px; margin: 0 auto; padding: calc(48px + env(safe-area-inset-top)) 24px calc(64px + env(safe-area-inset-bottom)); }
-h1 { font-size: 22px; font-weight: 500; letter-spacing: -.01em; }
-.total { margin-top: 40px; display: grid; gap: 14px; }
-.total div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.total dd { order: -1; font-size: 34px; line-height: 1.15; letter-spacing: -.025em; font-variant-numeric: tabular-nums; min-height: 1.15em; }
-h2 { font-size: 15px; font-weight: 500; margin: 44px 0 8px; }
-ul { list-style: none; border-bottom: 1px solid var(--line); }
-li { border-top: 1px solid var(--line); }
-.row { display: flex; align-items: center; }
-a { color: inherit; text-decoration: none; }
-li a { flex: 1; min-width: 0; display: flex; align-items: center; min-height: 54px; }
-.more { width: 48px; height: 54px; margin-right: -14px; display: grid; place-items: center; background: none; border: 0; color: inherit; cursor: pointer; }
-.more svg { width: 20px; height: 20px; fill: currentColor; transition: transform .2s; }
-.more[aria-expanded="true"] svg { transform: rotate(90deg); }
-@media (hover: hover) { li a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; } }
-:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
-.panel { padding: 2px 0 20px; }
-.panel dl { display: grid; gap: 4px; }
-.panel dl div { display: flex; justify-content: space-between; }
-.panel dd { font-variant-numeric: tabular-nums; }
-.panel iframe.card { display: block; width: 100%; height: 460px; margin-top: 16px; border: 0; border-radius: 12px; background: #fff; }
-.sub { margin-top: 16px; min-height: 24px; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+html, body { height: 100%; overflow: hidden; background: var(--paper); }
+body { font: 500 20px/1.3 Figtree, system-ui, sans-serif; letter-spacing: -.012em; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body::before, body::after { content: ""; position: fixed; inset: 0; z-index: 3; pointer-events: none; }
+body::before { background: #ff8e00; mix-blend-mode: multiply; }
+body::after { background: #1c0d02; mix-blend-mode: lighten; }
+#sun { position: fixed; left: var(--x); top: var(--y); width: min(92vw, 78vh, 760px); aspect-ratio: 1; border-radius: 50%; background: var(--sun); transform: translate(-50%, -50%); animation: rise 1.8s cubic-bezier(.16, .84, .3, 1); }
+@keyframes rise { from { transform: translate(-50%, 70vh); } }
+#page { position: fixed; inset: 0; z-index: 2; overflow: hidden auto; mix-blend-mode: difference; color: #fff; scrollbar-width: none; }
+#page::-webkit-scrollbar { display: none; }
+main { min-height: 100%; max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding: calc(32px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom)); }
+h1 { font-size: clamp(52px, 16vw, 104px); font-weight: 400; letter-spacing: -.055em; line-height: 1; margin-left: -.04em; }
+section { display: grid; grid-template-columns: 104px 1fr; padding: 7px 0; border-top: 1px solid #666; }
+h2 { font-size: 15px; font-weight: 500; letter-spacing: 0; line-height: 44px; }
+ul { list-style: none; }
+a { display: flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+a:active { transform: translateX(10px); }
+@media (hover: hover) { a:hover { transform: translateX(10px); } }
+a:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+@media (max-width: 350px) { section { grid-template-columns: 84px 1fr; } body { font-size: 18px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
-<main>
+<div id="sun"></div>
+<div id="page"><main>
   <h1>sunshine</h1>
-  <dl class="total" id="total">
-    <div><dt>views</dt><dd id="views"></dd></div>
-    <div><dt>likes</dt><dd id="likes"></dd></div>
-    <div><dt>followers</dt><dd id="followers"></dd></div>
-  </dl>
-
-  <h2>tiktok</h2>
-  <ul>
-    <li data-id="tt:mrsunshine_original">
-      <div class="row"><a href="https://www.tiktok.com/@mrsunshine_original">mrsunshine_original</a><button type="button" class="more" aria-expanded="false" aria-controls="tt-mrsunshine_original" aria-label="numbers of mrsunshine_original on tiktok"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg></button></div>
-      <div class="panel" id="tt-mrsunshine_original" hidden></div>
-    </li>
-    <li data-id="tt:mrsunshine_original1">
-      <div class="row"><a href="https://www.tiktok.com/@mrsunshine_original1">mrsunshine_original1</a><button type="button" class="more" aria-expanded="false" aria-controls="tt-mrsunshine_original1" aria-label="numbers of mrsunshine_original1 on tiktok"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg></button></div>
-      <div class="panel" id="tt-mrsunshine_original1" hidden></div>
-    </li>
-    <li data-id="tt:aqua_edz">
-      <div class="row"><a href="https://www.tiktok.com/@aqua_edz">aqua_edz</a><button type="button" class="more" aria-expanded="false" aria-controls="tt-aqua_edz" aria-label="numbers of aqua_edz on tiktok"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg></button></div>
-      <div class="panel" id="tt-aqua_edz" hidden></div>
-    </li>
-    <li data-id="tt:sunshine_r6s">
-      <div class="row"><a href="https://www.tiktok.com/@sunshine_r6s">sunshine_r6s</a><button type="button" class="more" aria-expanded="false" aria-controls="tt-sunshine_r6s" aria-label="numbers of sunshine_r6s on tiktok"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg></button></div>
-      <div class="panel" id="tt-sunshine_r6s" hidden></div>
-    </li>
-  </ul>
-
-  <h2>youtube</h2>
-  <ul>
-    <li data-id="yt:mrsunshine_original" data-ch="UCyynkZPTGyjYjZVKSTA_ihw">
-      <div class="row"><a href="https://www.youtube.com/@mrsunshine_original">mrsunshine_original</a><button type="button" class="more" aria-expanded="false" aria-controls="yt-mrsunshine_original" aria-label="numbers of mrsunshine_original on youtube"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg></button></div>
-      <div class="panel" id="yt-mrsunshine_original" hidden></div>
-    </li>
-    <li data-id="yt:mrsunshine_original1" data-ch="UCw8z160UlR3gIwbXpT41StA">
-      <div class="row"><a href="https://www.youtube.com/@mrsunshine_original1">mrsunshine_original1</a><button type="button" class="more" aria-expanded="false" aria-controls="yt-mrsunshine_original1" aria-label="numbers of mrsunshine_original1 on youtube"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg></button></div>
-      <div class="panel" id="yt-mrsunshine_original1" hidden></div>
-    </li>
-    <li data-id="yt:ytsunshine_r6s" data-ch="UC48NHwPakcazQgaa0cIBHZw">
-      <div class="row"><a href="https://www.youtube.com/@ytsunshine_r6s">ytsunshine_r6s</a><button type="button" class="more" aria-expanded="false" aria-controls="yt-ytsunshine_r6s" aria-label="numbers of ytsunshine_r6s on youtube"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg></button></div>
-      <div class="panel" id="yt-ytsunshine_r6s" hidden></div>
-    </li>
-  </ul>
-
-  <h2>instagram</h2>
-  <ul>
-    <li data-id="ig:mrsunshine_original">
-      <div class="row"><a href="https://www.instagram.com/mrsunshine_original/">mrsunshine_original</a><button type="button" class="more" aria-expanded="false" aria-controls="ig-mrsunshine_original" aria-label="numbers of mrsunshine_original on instagram"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg></button></div>
-      <div class="panel" id="ig-mrsunshine_original" hidden></div>
-    </li>
-  </ul>
-
-  <h2>projects</h2>
-  <ul>
-    <li><a href="https://ttmrsunshine.github.io/NationFall/">nationfall</a></li>
-    <li><a href="https://ttmrsunshine.github.io/SunWrite/">sunwrite</a></li>
-    <li><a href="https://ttmrsunshine.github.io/ddlc/">ddlc web port</a></li>
-  </ul>
-</main>
-
+  <div>
+    <section>
+      <h2>tiktok</h2>
+      <ul>
+        <li><a href="https://www.tiktok.com/@mrsunshine_original">mrsunshine_original</a></li>
+        <li><a href="https://www.tiktok.com/@mrsunshine_original1">mrsunshine_original1</a></li>
+        <li><a href="https://www.tiktok.com/@aqua_edz">aqua_edz</a></li>
+        <li><a href="https://www.tiktok.com/@sunshine_r6s">sunshine_r6s</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>youtube</h2>
+      <ul>
+        <li><a href="https://www.youtube.com/@mrsunshine_original">mrsunshine_original</a></li>
+        <li><a href="https://www.youtube.com/@mrsunshine_original1">mrsunshine_original1</a></li>
+        <li><a href="https://www.youtube.com/@ytsunshine_r6s">ytsunshine_r6s</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>instagram</h2>
+      <ul>
+        <li><a href="https://www.instagram.com/mrsunshine_original/">mrsunshine_original</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>github</h2>
+      <ul>
+        <li><a href="https://ttmrsunshine.github.io/NationFall/">nationfall</a></li>
+        <li><a href="https://ttmrsunshine.github.io/SunWrite/">sunwrite</a></li>
+        <li><a href="https://ttmrsunshine.github.io/ddlc/">ddlc web port</a></li>
+      </ul>
+    </section>
+  </div>
+</main></div>
 <script>
+// the sun stands where the real one does: rises on the left at 6, high at 13, sets on the right at 20
 (function () {
-  'use strict';
-  /* stats.json holds the last known numbers ("+" = some accounts are missing).
-     With a YouTube Data API key (restrict it to this website!) all YouTube
-     views, followers and likes are fetched live. */
-  var YT_KEY = '';
-  var KEYS = ['views', 'likes', 'followers'], acc = {};
-  var $ = function (id) { return document.getElementById(id); };
-  var items = [].slice.call(document.querySelectorAll('li[data-id]'));
-  var full = function (n) { return n.toLocaleString('de-DE'); };   // 3.000.000
-
-  var numbers = function (li) {
-    var dl = li.querySelector('dl'), a = acc[li.dataset.id] || {}; if (!dl) return;
-    dl.textContent = '';
-    KEYS.forEach(function (k) {
-      if (a[k] == null) return;
-      var d = dl.appendChild(document.createElement('div'));
-      d.appendChild(document.createElement('dt')).textContent = k;
-      d.appendChild(document.createElement('dd')).textContent = full(a[k]);
-    });
+  var place = function () {
+    var d = new Date(), h = d.getHours() + d.getMinutes() / 60, p = Math.max(0, Math.min(1, (h - 6) / 14)), s = document.documentElement.style;
+    s.setProperty('--x', 20 + 60 * p + '%'); s.setProperty('--y', 86 - Math.sin(Math.PI * p) * 52 + '%');
   };
-  var show = function () {
-    KEYS.forEach(function (k) {
-      var sum = 0, gap = false;
-      items.forEach(function (li) { var v = (acc[li.dataset.id] || {})[k]; if (v == null) gap = true; else sum += v; });
-      $(k).textContent = full(sum) + (gap ? '+' : '');
-    });
-    items.forEach(numbers);
-  };
-
-  /* the menu of a channel: its own numbers and the official live card */
-  var card = function (panel, src) {
-    var f = panel.appendChild(document.createElement('iframe'));
-    f.className = 'card'; f.title = 'live profile'; f.allow = 'encrypted-media; fullscreen'; f.src = src;
-  };
-  var subscribe = function (panel, ch) {
-    var box = panel.appendChild(document.createElement('div')); box.className = 'sub';
-    var draw = function () { if (window.gapi) window.gapi.load('ytsubscribe', function () { window.gapi.ytsubscribe.render(box, { channelid: ch, layout: 'default', count: 'default' }); }); };
-    if (window.gapi) return draw();
-    var s = document.createElement('script'); s.src = 'https://apis.google.com/js/platform.js'; s.onload = draw; document.head.appendChild(s);
-  };
-  items.forEach(function (li) {
-    var b = li.querySelector('.more'), panel = li.querySelector('.panel'), id = li.dataset.id, name = id.slice(3);
-    b.onclick = function () {
-      var open = panel.hidden;
-      items.forEach(function (o) { o.querySelector('.panel').hidden = true; o.querySelector('.panel').textContent = ''; o.querySelector('.more').setAttribute('aria-expanded', 'false'); });
-      if (!open) return;
-      panel.hidden = false; b.setAttribute('aria-expanded', 'true');
-      panel.appendChild(document.createElement('dl')); numbers(li);
-      if (li.dataset.ch) subscribe(panel, li.dataset.ch);
-      else card(panel, id[0] === 't' ? 'https://www.tiktok.com/embed/@' + name : 'https://www.instagram.com/' + name + '/embed/');
-    };
-  });
-
-  var api = function (path) {
-    return fetch('https://www.googleapis.com/youtube/v3/' + path + '&key=' + YT_KEY).then(function (r) { if (!r.ok) throw r.status; return r.json(); });
-  };
-  var allLikes = function (ch, page, sum) {
-    return api('playlistItems?part=contentDetails&maxResults=50&playlistId=UU' + ch.slice(2) + (page ? '&pageToken=' + page : '')).then(function (d) {
-      return api('videos?part=statistics&id=' + d.items.map(function (i) { return i.contentDetails.videoId; }).join(',')).then(function (v) {
-        v.items.forEach(function (i) { sum += +(i.statistics.likeCount || 0); });
-        return d.nextPageToken ? allLikes(ch, d.nextPageToken, sum) : sum;
-      });
-    });
-  };
-  var live = function (likes) {
-    var by = {};
-    items.forEach(function (li) { if (li.dataset.ch) by[li.dataset.ch] = acc[li.dataset.id] = acc[li.dataset.id] || {}; });
-    api('channels?part=statistics&id=' + Object.keys(by).join(',')).then(function (d) {
-      d.items.forEach(function (i) { by[i.id].views = +i.statistics.viewCount; by[i.id].followers = +i.statistics.subscriberCount; });
-      show();
-    }).catch(function () {});
-    if (likes) Object.keys(by).forEach(function (ch) { allLikes(ch, '', 0).then(function (n) { by[ch].likes = n; show(); }).catch(function () {}); });
-  };
-  fetch('stats.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
-    acc = d.accounts; show();
-    if (YT_KEY) { live(true); setInterval(function () { if (!document.hidden) live(false); }, 60000); }
-  }).catch(function () { $('total').hidden = true; });
+  place(); setInterval(place, 60000);
 })();
 </script>
 </body>
