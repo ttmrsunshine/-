@@ -4,332 +4,182 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<meta name="description" content="mrsunshine: tiktok, youtube, instagram and projects">
-<title>mrsunshine</title>
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#ff8e00" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#211003" media="(prefers-color-scheme: dark)">
+<meta name="description" content="sunshine: tiktok, youtube, instagram and projects">
+<title>sunshine</title>
 <style>
-@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
-:root { --bg: #fff; --fg: #000; }
-@media (prefers-color-scheme: dark) { :root { --bg: #000; --fg: #fff; } }
+@font-face { font-family: Figtree; src: url(fonts/figtree.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+/* two colours only; dark mode swaps them */
+:root { --bg: #ff8e00; --ink: #211003; --line: rgb(33 16 3 / .22); }
+@media (prefers-color-scheme: dark) { :root { --bg: #211003; --ink: #ff9a1f; --line: rgb(255 154 31 / .24); } }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; overflow: hidden; background: var(--bg); }
-body { font-family: Archivo, system-ui, sans-serif; line-height: 1.3; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
-#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-/* The list scrolls inside this box, never the page itself: the snow stays put.
-   "difference" shows white text as black on white and white on black, so
-   everything stays readable while the snow rises behind it. */
-#page { position: fixed; inset: 0; overflow: hidden auto; mix-blend-mode: difference; color: #fff; scrollbar-width: none; }
-#page::-webkit-scrollbar { display: none; }
-main { max-width: 620px; margin: 0 auto; padding: calc(26px + env(safe-area-inset-top)) 20px calc(56px + env(safe-area-inset-bottom)); }
-.fit { display: block; width: max-content; white-space: nowrap; font-stretch: 125%; font-weight: 900; line-height: .95; transform-origin: 0 0; }
-h1 { letter-spacing: -.055em; font-size: 14vw; }
-.stats { margin-top: clamp(56px, 13vh, 130px); }
-.stats .fit { font-size: 20vw; letter-spacing: -.06em; }
-.stats dt, .stats p { font-size: 15px; font-weight: 500; }
-.stats dl { display: flex; justify-content: space-between; gap: 16px; margin-top: 22px; }
-.stats dl div { display: flex; flex-direction: column-reverse; }
-.stats dd { font-size: 27px; font-weight: 850; font-stretch: 118%; letter-spacing: -.035em; line-height: 1.1; font-variant-numeric: tabular-nums; }
-h2 { font-size: 30px; font-weight: 900; font-stretch: 125%; letter-spacing: -.045em; line-height: 1; margin: 64px 0 12px; }
-ul { list-style: none; }
-li { display: flex; align-items: center; border-top: 1.5px solid #fff; }
-li a { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 58px; color: inherit; text-decoration: none; font-size: 17px; font-weight: 600; transition: padding .25s cubic-bezier(.2, .8, .2, 1); }
-li a b { font-weight: 600; font-variant-numeric: tabular-nums; }
-button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-.live { min-height: 58px; padding: 0 0 0 14px; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
-.live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: pulse 1.6s ease-in-out infinite; }
-@keyframes pulse { 50% { opacity: .2; transform: scale(.7); } }
-.big a { font-size: clamp(34px, 10.5vw, 62px); font-weight: 900; font-stretch: 112%; letter-spacing: -.05em; line-height: 1; min-height: 84px; }
-@media (hover: hover) { li a:hover { padding-left: 14px; } }
-li a:active { padding-left: 14px; }
-:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-
-dialog { margin: auto auto 0; width: 100%; max-width: 620px; height: min(86dvh, 780px); max-height: none; border: solid color-mix(in srgb, var(--fg) 25%, transparent); border-width: 1.5px 0 0; border-radius: 26px 26px 0 0; background: var(--bg); color: var(--fg); padding: 20px 20px calc(16px + env(safe-area-inset-bottom)); }
-dialog[open] { display: flex; flex-direction: column; gap: 14px; animation: up .38s cubic-bezier(.2, .9, .2, 1); }
-dialog::backdrop { background: rgba(0, 0, 0, .55); }
-@keyframes up { from { transform: translateY(100%); } }
-.bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 19px; font-weight: 800; font-stretch: 115%; letter-spacing: -.03em; }
-.bar button { min-height: 44px; font-size: 15px; font-weight: 600; letter-spacing: 0; font-stretch: 100%; }
-#box { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; overflow: auto; }
-#box iframe.full { flex: 1; width: 100%; min-height: 0; border: 0; border-radius: 14px; background: #fff; }
-#go { display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 14px; background: var(--fg); color: var(--bg); text-decoration: none; font-weight: 700; }
-@media (min-width: 620px) { h1 { font-size: 86px; } .stats .fit { font-size: 120px; } }
-@media (prefers-reduced-motion: reduce) { *, ::before { animation: none !important; transition: none !important; } }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.4 Figtree, system-ui, sans-serif; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+main { max-width: 480px; margin: 0 auto; padding: calc(48px + env(safe-area-inset-top)) 24px calc(64px + env(safe-area-inset-bottom)); }
+h1 { font-size: 22px; font-weight: 500; letter-spacing: -.01em; }
+.total { margin-top: 40px; display: grid; gap: 14px; }
+.total div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.total dd { order: -1; font-size: 34px; line-height: 1.15; letter-spacing: -.025em; font-variant-numeric: tabular-nums; min-height: 1.15em; }
+h2 { font-size: 15px; font-weight: 500; margin: 44px 0 8px; }
+ul { list-style: none; border-bottom: 1px solid var(--line); }
+li { border-top: 1px solid var(--line); }
+.row { display: flex; align-items: center; }
+a { color: inherit; text-decoration: none; }
+li a { flex: 1; min-width: 0; display: flex; align-items: center; min-height: 54px; }
+.more { width: 48px; height: 54px; margin-right: -14px; display: grid; place-items: center; background: none; border: 0; color: inherit; cursor: pointer; }
+.more svg { width: 20px; height: 20px; fill: currentColor; transition: transform .2s; }
+.more[aria-expanded="true"] svg { transform: rotate(90deg); }
+@media (hover: hover) { li a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; } }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
+.panel { padding: 2px 0 20px; }
+.panel dl { display: grid; gap: 4px; }
+.panel dl div { display: flex; justify-content: space-between; }
+.panel dd { font-variant-numeric: tabular-nums; }
+.panel iframe.card { display: block; width: 100%; height: 460px; margin-top: 16px; border: 0; border-radius: 12px; background: #fff; }
+.sub { margin-top: 16px; min-height: 24px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-<canvas id="snow" aria-hidden="true"></canvas>
-<div id="page"><main>
-  <h1><span class="fit">mrsunshine</span></h1>
-
-  <section class="stats" id="stats" aria-label="all channels together">
-    <span class="fit" id="views">&nbsp;</span>
-    <p>views on all channels</p>
-    <dl>
-      <div><dt>followers</dt><dd id="followers">&nbsp;</dd></div>
-      <div><dt>likes</dt><dd id="likes">&nbsp;</dd></div>
-    </dl>
-  </section>
+<main>
+  <h1>sunshine</h1>
+  <dl class="total" id="total">
+    <div><dt>views</dt><dd id="views"></dd></div>
+    <div><dt>likes</dt><dd id="likes"></dd></div>
+    <div><dt>followers</dt><dd id="followers"></dd></div>
+  </dl>
 
   <h2>tiktok</h2>
   <ul>
-    <li><a data-id="tt:mrsunshine_original" href="https://www.tiktok.com/@mrsunshine_original">mrsunshine_original</a></li>
-    <li><a data-id="tt:mrsunshine_original1" href="https://www.tiktok.com/@mrsunshine_original1">mrsunshine_original1</a></li>
-    <li><a data-id="tt:aqua_edz" href="https://www.tiktok.com/@aqua_edz">aqua_edz</a></li>
-    <li><a data-id="tt:sunshine_r6s" href="https://www.tiktok.com/@sunshine_r6s">sunshine_r6s</a></li>
+    <li data-id="tt:mrsunshine_original">
+      <div class="row"><a href="https://www.tiktok.com/@mrsunshine_original">mrsunshine_original</a><button type="button" class="more" aria-expanded="false" aria-controls="tt-mrsunshine_original" aria-label="numbers of mrsunshine_original on tiktok"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg></button></div>
+      <div class="panel" id="tt-mrsunshine_original" hidden></div>
+    </li>
+    <li data-id="tt:mrsunshine_original1">
+      <div class="row"><a href="https://www.tiktok.com/@mrsunshine_original1">mrsunshine_original1</a><button type="button" class="more" aria-expanded="false" aria-controls="tt-mrsunshine_original1" aria-label="numbers of mrsunshine_original1 on tiktok"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg></button></div>
+      <div class="panel" id="tt-mrsunshine_original1" hidden></div>
+    </li>
+    <li data-id="tt:aqua_edz">
+      <div class="row"><a href="https://www.tiktok.com/@aqua_edz">aqua_edz</a><button type="button" class="more" aria-expanded="false" aria-controls="tt-aqua_edz" aria-label="numbers of aqua_edz on tiktok"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg></button></div>
+      <div class="panel" id="tt-aqua_edz" hidden></div>
+    </li>
+    <li data-id="tt:sunshine_r6s">
+      <div class="row"><a href="https://www.tiktok.com/@sunshine_r6s">sunshine_r6s</a><button type="button" class="more" aria-expanded="false" aria-controls="tt-sunshine_r6s" aria-label="numbers of sunshine_r6s on tiktok"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg></button></div>
+      <div class="panel" id="tt-sunshine_r6s" hidden></div>
+    </li>
   </ul>
 
   <h2>youtube</h2>
   <ul>
-    <li><a data-id="yt:mrsunshine_original" data-ch="UCyynkZPTGyjYjZVKSTA_ihw" href="https://www.youtube.com/@mrsunshine_original">mrsunshine_original</a></li>
-    <li><a data-id="yt:mrsunshine_original1" data-ch="UCw8z160UlR3gIwbXpT41StA" href="https://www.youtube.com/@mrsunshine_original1">mrsunshine_original1</a></li>
-    <li><a data-id="yt:ytsunshine_r6s" data-ch="UC48NHwPakcazQgaa0cIBHZw" href="https://www.youtube.com/@ytsunshine_r6s">ytsunshine_r6s</a></li>
+    <li data-id="yt:mrsunshine_original" data-ch="UCyynkZPTGyjYjZVKSTA_ihw">
+      <div class="row"><a href="https://www.youtube.com/@mrsunshine_original">mrsunshine_original</a><button type="button" class="more" aria-expanded="false" aria-controls="yt-mrsunshine_original" aria-label="numbers of mrsunshine_original on youtube"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg></button></div>
+      <div class="panel" id="yt-mrsunshine_original" hidden></div>
+    </li>
+    <li data-id="yt:mrsunshine_original1" data-ch="UCw8z160UlR3gIwbXpT41StA">
+      <div class="row"><a href="https://www.youtube.com/@mrsunshine_original1">mrsunshine_original1</a><button type="button" class="more" aria-expanded="false" aria-controls="yt-mrsunshine_original1" aria-label="numbers of mrsunshine_original1 on youtube"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg></button></div>
+      <div class="panel" id="yt-mrsunshine_original1" hidden></div>
+    </li>
+    <li data-id="yt:ytsunshine_r6s" data-ch="UC48NHwPakcazQgaa0cIBHZw">
+      <div class="row"><a href="https://www.youtube.com/@ytsunshine_r6s">ytsunshine_r6s</a><button type="button" class="more" aria-expanded="false" aria-controls="yt-ytsunshine_r6s" aria-label="numbers of ytsunshine_r6s on youtube"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg></button></div>
+      <div class="panel" id="yt-ytsunshine_r6s" hidden></div>
+    </li>
   </ul>
 
   <h2>instagram</h2>
   <ul>
-    <li><a data-id="ig:mrsunshine_original" href="https://www.instagram.com/mrsunshine_original/">mrsunshine_original</a></li>
+    <li data-id="ig:mrsunshine_original">
+      <div class="row"><a href="https://www.instagram.com/mrsunshine_original/">mrsunshine_original</a><button type="button" class="more" aria-expanded="false" aria-controls="ig-mrsunshine_original" aria-label="numbers of mrsunshine_original on instagram"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg></button></div>
+      <div class="panel" id="ig-mrsunshine_original" hidden></div>
+    </li>
   </ul>
 
   <h2>projects</h2>
-  <ul class="big">
+  <ul>
     <li><a href="https://ttmrsunshine.github.io/NationFall/">nationfall</a></li>
     <li><a href="https://ttmrsunshine.github.io/SunWrite/">sunwrite</a></li>
     <li><a href="https://ttmrsunshine.github.io/ddlc/">ddlc web port</a></li>
   </ul>
-</main></div>
-
-<dialog id="sheet" aria-labelledby="who">
-  <div class="bar"><span id="who"></span><button type="button" id="close">close</button></div>
-  <div id="box"></div>
-  <a id="go" href="#">open profile</a>
-</dialog>
+</main>
 
 <script>
 (function () {
   'use strict';
-  var $ = function (id) { return document.getElementById(id); };
-  var dark = matchMedia('(prefers-color-scheme: dark)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
-  var links = [].slice.call(document.querySelectorAll('a[data-id]'));
-
-  /* ---------------------------------------------------------------- numbers
-     stats.json holds the last known numbers ("+" = some accounts are missing).
+  /* stats.json holds the last known numbers ("+" = some accounts are missing).
      With a YouTube Data API key (restrict it to this website!) all YouTube
-     views, subscribers and likes are fetched live. */
+     views, followers and likes are fetched live. */
   var YT_KEY = '';
-  var full = function (n) { return Math.floor(n).toLocaleString('en-US'); };
-  // rounded down, so a number is never bigger than the truth
-  var short = function (n) { return n >= 1e6 ? (Math.floor(n / 1e5) / 10).toFixed(1) + 'M' : n >= 1e3 ? (Math.floor(n / 100) / 10).toFixed(1) + 'K' : full(n); };
-  var fit = function () {
-    document.querySelectorAll('.fit').forEach(function (e) {
-      e.style.transform = 'none'; e.style.marginBottom = 0;
-      var k = e.parentElement.clientWidth / e.offsetWidth, h = e.offsetHeight;
-      e.style.transform = 'scale(' + k + ')'; e.style.marginBottom = h * (k - 1) + 'px';
+  var KEYS = ['views', 'likes', 'followers'], acc = {};
+  var $ = function (id) { return document.getElementById(id); };
+  var items = [].slice.call(document.querySelectorAll('li[data-id]'));
+  var full = function (n) { return n.toLocaleString('de-DE'); };   // 3.000.000
+
+  var numbers = function (li) {
+    var dl = li.querySelector('dl'), a = acc[li.dataset.id] || {}; if (!dl) return;
+    dl.textContent = '';
+    KEYS.forEach(function (k) {
+      if (a[k] == null) return;
+      var d = dl.appendChild(document.createElement('div'));
+      d.appendChild(document.createElement('dt')).textContent = k;
+      d.appendChild(document.createElement('dd')).textContent = full(a[k]);
     });
   };
-  var shown = { views: 0, followers: 0, likes: 0 }, runs = {};
-  var count = function (k, to, fmt, end) {
-    var el = $(k), from = shown[k], t0 = performance.now(), me = runs[k] = {};
-    shown[k] = to; el.textContent = fmt(to) + end;
-    if (k === 'views') fit();
-    if (calm.matches || from === to) return;
-    (function tick(now) {
-      if (runs[k] !== me) return;
-      var p = Math.min(1, Math.max(0, now - t0) / 1800), e = 1 - Math.pow(1 - p, 4);
-      el.textContent = fmt(from + (to - from) * e) + end;
-      if (p < 1) requestAnimationFrame(tick);
-    })(t0);
-  };
-  var show = function (acc) {
-    ['views', 'followers', 'likes'].forEach(function (k) {
+  var show = function () {
+    KEYS.forEach(function (k) {
       var sum = 0, gap = false;
-      links.forEach(function (a) { var v = (acc[a.dataset.id] || {})[k]; if (v == null) gap = true; else sum += v; });
-      count(k, sum, k === 'views' ? short : full, gap ? '+' : '');
+      items.forEach(function (li) { var v = (acc[li.dataset.id] || {})[k]; if (v == null) gap = true; else sum += v; });
+      $(k).textContent = full(sum) + (gap ? '+' : '');
     });
-    links.forEach(function (a) {
-      var f = (acc[a.dataset.id] || {}).followers, b = a.querySelector('b'); if (!f) return;
-      if (!b) b = a.appendChild(document.createElement('b'));
-      b.textContent = full(f);
-    });
+    items.forEach(numbers);
   };
+
+  /* the menu of a channel: its own numbers and the official live card */
+  var card = function (panel, src) {
+    var f = panel.appendChild(document.createElement('iframe'));
+    f.className = 'card'; f.title = 'live profile'; f.allow = 'encrypted-media; fullscreen'; f.src = src;
+  };
+  var subscribe = function (panel, ch) {
+    var box = panel.appendChild(document.createElement('div')); box.className = 'sub';
+    var draw = function () { if (window.gapi) window.gapi.load('ytsubscribe', function () { window.gapi.ytsubscribe.render(box, { channelid: ch, layout: 'default', count: 'default' }); }); };
+    if (window.gapi) return draw();
+    var s = document.createElement('script'); s.src = 'https://apis.google.com/js/platform.js'; s.onload = draw; document.head.appendChild(s);
+  };
+  items.forEach(function (li) {
+    var b = li.querySelector('.more'), panel = li.querySelector('.panel'), id = li.dataset.id, name = id.slice(3);
+    b.onclick = function () {
+      var open = panel.hidden;
+      items.forEach(function (o) { o.querySelector('.panel').hidden = true; o.querySelector('.panel').textContent = ''; o.querySelector('.more').setAttribute('aria-expanded', 'false'); });
+      if (!open) return;
+      panel.hidden = false; b.setAttribute('aria-expanded', 'true');
+      panel.appendChild(document.createElement('dl')); numbers(li);
+      if (li.dataset.ch) subscribe(panel, li.dataset.ch);
+      else card(panel, id[0] === 't' ? 'https://www.tiktok.com/embed/@' + name : 'https://www.instagram.com/' + name + '/embed/');
+    };
+  });
+
   var api = function (path) {
     return fetch('https://www.googleapis.com/youtube/v3/' + path + '&key=' + YT_KEY).then(function (r) { if (!r.ok) throw r.status; return r.json(); });
   };
   var allLikes = function (ch, page, sum) {
     return api('playlistItems?part=contentDetails&maxResults=50&playlistId=UU' + ch.slice(2) + (page ? '&pageToken=' + page : '')).then(function (d) {
-      var ids = d.items.map(function (i) { return i.contentDetails.videoId; }).join(',');
-      return api('videos?part=statistics&id=' + ids).then(function (v) {
+      return api('videos?part=statistics&id=' + d.items.map(function (i) { return i.contentDetails.videoId; }).join(',')).then(function (v) {
         v.items.forEach(function (i) { sum += +(i.statistics.likeCount || 0); });
         return d.nextPageToken ? allLikes(ch, d.nextPageToken, sum) : sum;
       });
     });
   };
-  var live = function (acc, likes) {
-    var yt = links.filter(function (a) { return a.dataset.ch; });
-    var by = {}; yt.forEach(function (a) { by[a.dataset.ch] = acc[a.dataset.id] = acc[a.dataset.id] || {}; });
+  var live = function (likes) {
+    var by = {};
+    items.forEach(function (li) { if (li.dataset.ch) by[li.dataset.ch] = acc[li.dataset.id] = acc[li.dataset.id] || {}; });
     api('channels?part=statistics&id=' + Object.keys(by).join(',')).then(function (d) {
       d.items.forEach(function (i) { by[i.id].views = +i.statistics.viewCount; by[i.id].followers = +i.statistics.subscriberCount; });
-      show(acc);
+      show();
     }).catch(function () {});
-    if (likes) Object.keys(by).forEach(function (ch) { allLikes(ch, '', 0).then(function (n) { by[ch].likes = n; show(acc); }).catch(function () {}); });
+    if (likes) Object.keys(by).forEach(function (ch) { allLikes(ch, '', 0).then(function (n) { by[ch].likes = n; show(); }).catch(function () {}); });
   };
   fetch('stats.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
-    show(d.accounts);
-    if (YT_KEY) { live(d.accounts, true); setInterval(function () { if (!document.hidden) live(d.accounts, false); }, 60000); }
-  }).catch(function () { $('stats').hidden = true; });
-  fit(); if (document.fonts) document.fonts.ready.then(fit);
-  addEventListener('resize', fit);
-
-  /* ---------------------------------------------------------------- live cards
-     The official TikTok / YouTube / Instagram embeds, loaded only when opened. */
-  var sheet = $('sheet'), box = $('box');
-  var frame = function (src) { var f = document.createElement('iframe'); f.className = 'full'; f.src = src; f.title = 'live profile'; f.allow = 'encrypted-media; fullscreen; picture-in-picture'; box.appendChild(f); };
-  var open = function (a) {
-    var id = a.dataset.id, name = id.slice(3), ch = a.dataset.ch;
-    $('who').textContent = name; $('go').href = a.href; box.textContent = '';
-    if (id[0] === 't') frame('https://www.tiktok.com/embed/@' + name);
-    else if (id[0] === 'i') frame('https://www.instagram.com/' + name + '/embed/');
-    else {
-      var sub = box.appendChild(document.createElement('div'));
-      var draw = function () { if (window.gapi) window.gapi.load('ytsubscribe', function () { window.gapi.ytsubscribe.render(sub, { channelid: ch, layout: 'full', count: 'default', theme: dark.matches ? 'dark' : 'default' }); }); };
-      if (window.gapi) draw(); else { var s = document.createElement('script'); s.src = 'https://apis.google.com/js/platform.js'; s.onload = draw; document.head.appendChild(s); }
-      frame('https://www.youtube.com/embed/videoseries?list=UU' + ch.slice(2));
-    }
-    sheet.showModal();
-  };
-  links.forEach(function (a) {
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'live'; b.textContent = 'live';
-    b.setAttribute('aria-label', 'live numbers of ' + a.dataset.id.slice(3));
-    b.onclick = function () { open(a); }; a.parentElement.appendChild(b);
-  });
-  $('close').onclick = function () { sheet.close(); };
-  sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });
-  sheet.addEventListener('close', function () { box.textContent = ''; });
-
-  /* ---------------------------------------------------------------- snow
-     Blurred flakes fall and collect like water: it sloshes, reacts to touch and
-     to tilting the phone, fills the screen in about 3 minutes, then a wave
-     washes everything away and it starts again. */
-  var FILL = 180, WASH = 2.6, STEP = 8;
-  var cv = $('snow'), cx = cv.getContext('2d', { alpha: false });
-  var W = 0, H = 0, D = 1, N = 0, h, v, flakes = [], drops = [], sprite, bg, ink;
-  var level = 0, wash = -1, t = 0, last = 0, raf = 0, tilt = 0, slope = 0, slosh = 0, px = -1e4, py = 0, pvx = 0, pt = 0;
-
-  var theme = function () {
-    bg = dark.matches ? '#000' : '#fff'; ink = dark.matches ? '255,255,255' : '0,0,0';
-    sprite = document.createElement('canvas'); sprite.width = sprite.height = 64;
-    var c = sprite.getContext('2d'), g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
-    g.addColorStop(0, 'rgba(' + ink + ',1)'); g.addColorStop(.3, 'rgba(' + ink + ',.62)'); g.addColorStop(1, 'rgba(' + ink + ',0)');
-    c.fillStyle = g; c.fillRect(0, 0, 64, 64);
-  };
-  var reset = function (f, anywhere) {
-    var z = Math.random(); z *= z;               // 0 far away, 1 close
-    f.r = 3 + z * 24; f.a = .55 - z * .37;       // the closer, the bigger and softer
-    f.vy = 34 + z * 105; f.x = Math.random() * W; f.y = anywhere ? Math.random() * H : -f.r * 2;
-    f.p = Math.random() * 6.28; f.s = 8 + Math.random() * 18; f.vx = 0;
-    return f;
-  };
-  var still = function () { cx.setTransform(D, 0, 0, D, 0, 0); cx.globalAlpha = 1; cx.fillStyle = bg; cx.fillRect(0, 0, W, H); };
-  var size = function () {
-    var w = innerWidth, hh = innerHeight, rel = H ? level / H : 0; if (w === W && hh === H) return;
-    var newW = w !== W; W = w; H = hh; D = Math.min(1.5, devicePixelRatio || 1);
-    cv.width = W * D; cv.height = H * D; level = rel * H;
-    if (newW) {
-      N = Math.ceil(W / STEP) + 2; h = new Float32Array(N); v = new Float32Array(N); flakes = [];
-      for (var i = 0, n = Math.min(170, Math.round(W * H / 3600)); i < n; i++) flakes.push(reset({}, true));
-    }
-    if (calm.matches) still();
-  };
-  var surface = function (i) {
-    var k = Math.min(1, level / 40);
-    return H - level - h[i] - (slope * (i * STEP - W / 2) + Math.sin(i * .1 + t * 1.1) * 4 + Math.sin(i * .043 - t * .7) * 7) * k;
-  };
-  var hit = function (x, power, n) {
-    var c = Math.round(x / STEP);
-    for (var j = -6; j <= 6; j++) if (v[c + j] !== undefined) v[c + j] -= power * Math.cos(j / 6 * 1.57);
-    for (var i = 0; i < n && drops.length < 160; i++) drops.push({ x: x + (Math.random() - .5) * 50, y: surface(Math.max(0, Math.min(N - 1, c))), vx: (Math.random() - .5) * 260, vy: -120 - Math.random() * 380, r: 1.5 + Math.random() * 5 });
-  };
-
-  var step = function (dt) {
-    t += dt;
-    if (wash < 0) { level += (H + 60 + Math.abs(slope) * W / 2) / FILL * dt; if (level >= H + 60 + Math.abs(slope) * W / 2) { wash = 0; h.fill(0); v.fill(0); drops = []; } }
-    else { wash += dt / WASH; if (wash >= 1) { wash = -1; level = 0; h.fill(0); v.fill(0); flakes.forEach(function (f) { reset(f, true); f.y -= H; }); } }
-    slosh += ((tilt + Math.sin(t * .37) * .025 - slope) * 9 - slosh * .9) * dt; slope += slosh * dt;
-    // the surface moves like water: neighbours pull on each other, slowly calming down
-    for (var i = 0; i < N; i++) {
-      var l = h[i ? i - 1 : 0], r = h[i < N - 1 ? i + 1 : i];
-      v[i] = (v[i] + ((l + r) / 2 - h[i]) * 90 * dt - h[i] * 1.2 * dt) * (1 - 1.1 * dt);
-    }
-    for (i = 0; i < N; i++) h[i] = Math.max(-140, Math.min(140, h[i] + v[i] * dt * 8));
-    var wind = Math.sin(t * .23) * 14 + tilt * 160;
-    for (var k = 0; k < flakes.length; k++) {
-      var f = flakes[k], dx = f.x - px, dy = f.y - py, q = dx * dx + dy * dy;
-      if (q < 12100) { var m = (1 - Math.sqrt(q) / 110) * 900 * dt; f.vx += (dx > 0 ? 1 : -1) * m; }
-      f.vx *= 1 - 2 * dt; f.p += dt * .9; f.y += f.vy * dt;
-      f.x += (Math.sin(f.p) * f.s + wind * (.4 + f.r * .04) + f.vx) * dt;
-      if (f.x < -30) f.x = W + 28; else if (f.x > W + 30) f.x = -28;
-      var c = Math.max(0, Math.min(N - 1, Math.round(f.x / STEP)));
-      if (wash < 0 && f.y > surface(c) + f.r * .3) {
-        for (var j = -2; j <= 2; j++) if (h[c + j] !== undefined) v[c + j] -= f.r * .13 * (1 - Math.abs(j) / 3);
-        reset(f);
-      }
-    }
-    for (k = drops.length - 1; k >= 0; k--) {
-      var o = drops[k]; o.vy += 900 * dt; o.x += o.vx * dt; o.y += o.vy * dt;
-      if (o.y > H + 20 || (o.vy > 0 && o.y > surface(Math.max(0, Math.min(N - 1, Math.round(o.x / STEP)))))) drops.splice(k, 1);
-    }
-  };
-  var body = function (off, a, ph, amp) {
-    cx.globalAlpha = a; cx.beginPath(); cx.moveTo(-10, H + 10);
-    for (var i = 0; i < N; i++) cx.lineTo(i * STEP, surface(i) + off + (amp ? Math.sin(i * .07 + t * ph) * amp : 0));
-    cx.lineTo(W + 10, H + 10); cx.closePath(); cx.fill();
-  };
-  var draw = function () {
-    still(); var k, q, f, s = Math.min(1, level / 60);
-    cx.fillStyle = 'rgb(' + ink + ')';
-    if (wash < 0) {
-      for (k = 0; k < flakes.length; k++) { f = flakes[k]; cx.globalAlpha = f.a; cx.drawImage(sprite, f.x - f.r, f.y - f.r, f.r * 2, f.r * 2); }
-      body(-30 * s, .1, -.9, 12 * s); body(-14 * s, .2, 1.3, 9 * s);       // two softer waves behind
-    }
-    for (q = 0; q < 6; q++) body(q * 1.5, q < 5 ? .2 + q * .08 : 1, 0, 0);  // soft, blurred edge
-    cx.globalAlpha = 1;
-    for (k = 0; k < drops.length; k++) { f = drops[k]; cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.3); cx.fill(); }
-    if (wash >= 0) {
-      var e = wash * wash * (3 - 2 * wash), amp = Math.min(60, W * .12);
-      cx.fillStyle = bg;
-      for (q = 0; q < 11; q++) {
-        cx.globalAlpha = q < 10 ? .1 + q * .035 : 1; cx.beginPath(); cx.moveTo(-10, -10);
-        for (var y = -10; y <= H + 20; y += 12) {
-          var lean = (1 - y / H) * W * .35;      // the wave runs ahead at the bottom
-          cx.lineTo(e * (W * 1.35 + amp * 4) - amp * 2 - lean + Math.sin(y * .012 + t * 5) * amp + Math.sin(y * .031 - t * 7) * amp * .3 - q * 2.2, y);
-        }
-        cx.lineTo(-10, H + 20); cx.closePath(); cx.fill();
-      }
-      cx.globalAlpha = 1;
-    }
-  };
-  var loop = function (now) { raf = requestAnimationFrame(loop); var dt = Math.min(.034, (now - last) / 1000 || 0); last = now; step(dt); draw(); };
-  var start = function () { cancelAnimationFrame(raf); if (calm.matches) { level = 0; still(); } else { last = performance.now(); raf = requestAnimationFrame(loop); } };
-
-  // touch: flakes get out of the way, the water splashes
-  addEventListener('pointerdown', function (e) { px = e.clientX; py = e.clientY; if (wash < 0 && !calm.matches && !sheet.open) hit(px, 26, 14); }, { passive: true });
-  addEventListener('pointermove', function (e) {
-    var now = performance.now(), dx = e.clientX - px; px = e.clientX; py = e.clientY;
-    if (now - pt > 40 && Math.abs(dx) > 3 && Math.abs(dx) < 200 && Math.abs(py - (H - level)) < 90) { pt = now; hit(px, Math.min(14, Math.abs(dx) * .7), 2); }
-  }, { passive: true });
-  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { addEventListener(n, function (e) { if (e.pointerType !== 'mouse') px = -1e4; }, { passive: true }); });
-  // tilting the phone tilts the water
-  addEventListener('deviceorientation', function (e) {
-    if (e.gamma == null || innerWidth > innerHeight) return;
-    tilt = Math.max(-.45, Math.min(.45, Math.max(-40, Math.min(40, e.gamma)) * Math.PI / 180 * .7));
-  });
-
-  theme(); size(); start();
-  addEventListener('resize', size);
-  dark.addEventListener('change', function () { theme(); if (calm.matches) still(); });
-  calm.addEventListener('change', start);
-  if (/[?&]snowtest/.test(location.search)) window.snow = { tilt: function (a) { tilt = a; }, hit: hit, run: function (s) { cancelAnimationFrame(raf); for (var i = 0; i < s * 60; i++) step(1 / 60); draw(); return [level / H, wash, slope]; } };
+    acc = d.accounts; show();
+    if (YT_KEY) { live(true); setInterval(function () { if (!document.hidden) live(false); }, 60000); }
+  }).catch(function () { $('total').hidden = true; });
 })();
 </script>
 </body>
